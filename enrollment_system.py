@@ -31,11 +31,40 @@ def view_students():
     print(f"ID: {s['id']} | Name: {s['name']} | Course: {s['course']} | Year: {s['year_level']}")
 
 
+def enroll_subject():
+  student_id = input("Enter Student ID to enroll: ").strip()
+  if student_id not in students:
+    print("Student not found.")
+    return
+
+  subject_code = input("Enter Subject Code (e.g., IT 5/L): ").strip().upper()
+  if subject_code in students[student_id]["subjects"]:
+    print("Student is already enrolled in this subject.")
+    return
+
+  subject_name = input("Enter Subject Name: ").strip()
+  try:
+    units = int(input("Enter Units: ").strip())
+    if units <= 0:
+      print("Units must be a positive number.")
+      return
+  except ValueError:
+    print("Invalid input. Units must be a number.")
+    return
+
+  students[student_id]["subjects"][subject_code] = {
+      "name": subject_name,
+      "units": units,
+  }
+  print(f"Enrolled {students[student_id]['name']} in {subject_code} ({units} units).")
+
+
 def main():
   while True:
     print("\n=== ENROLLMENT SYSTEM ===")
     print("1. Add a student")
     print("2. View all students")
+    print("3. Enroll a student in a subject")
     print("0. Exit")
     choice = input("Choose an option: ").strip()
 
@@ -43,6 +72,8 @@ def main():
       add_student()
     elif choice == "2":
       view_students()
+    elif choice == "3":
+      enroll_subject()
     elif choice == "0":
       print("Goodbye!")
       break
