@@ -99,6 +99,26 @@ def search_student():
     print(f"ID: {s['id']} | Name: {s['name']} | Course: {s['course']} | Year: {s['year_level']}")
 
 
+def view_enrolled_subjects():
+  student_id = input("Enter Student ID: ").strip()
+  if student_id not in students:
+    print("Student not found.")
+    return
+
+  student = students[student_id]
+  subjects = student["subjects"]
+  print(f"\n--- ENROLLED SUBJECTS FOR {student['name']} ({student['id']}) ---")
+  if not subjects:
+    print("No subjects enrolled yet.")
+    return
+
+  total_units = 0
+  for code, info in subjects.items():
+    print(f"{code}: {info['name']} ({info['units']} units)")
+    total_units += info["units"]
+  print(f"Total Units: {total_units}")
+
+
 def main():
   while True:
     print("\n=== ENROLLMENT SYSTEM ===")
@@ -107,6 +127,7 @@ def main():
     print("3. Enroll a student in a subject")
     print("4. Drop a subject")
     print("5. Search a student by ID or name")
+    print("6. View a student's enrolled subjects and total units")
     print("0. Exit")
     choice = input("Choose an option: ").strip()
 
@@ -120,6 +141,8 @@ def main():
       drop_subject()
     elif choice == "5":
       search_student()
+    elif choice == "6":
+      view_enrolled_subjects()
     elif choice == "0":
       print("Goodbye!")
       break
