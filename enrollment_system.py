@@ -79,6 +79,26 @@ def drop_subject():
   print(f"Dropped {subject_code} for {students[student_id]['name']}.")
 
 
+def search_student():
+  query = input("Enter Student ID or Name to search: ").strip().lower()
+  if not query:
+    print("Search query cannot be empty.")
+    return
+
+  found = []
+  for s in students.values():
+    if query in s["id"].lower() or query in s["name"].lower():
+      found.append(s)
+
+  if not found:
+    print("No matching student found.")
+    return
+
+  print("\n--- SEARCH RESULTS ---")
+  for s in found:
+    print(f"ID: {s['id']} | Name: {s['name']} | Course: {s['course']} | Year: {s['year_level']}")
+
+
 def main():
   while True:
     print("\n=== ENROLLMENT SYSTEM ===")
@@ -86,6 +106,7 @@ def main():
     print("2. View all students")
     print("3. Enroll a student in a subject")
     print("4. Drop a subject")
+    print("5. Search a student by ID or name")
     print("0. Exit")
     choice = input("Choose an option: ").strip()
 
@@ -97,6 +118,8 @@ def main():
       enroll_subject()
     elif choice == "4":
       drop_subject()
+    elif choice == "5":
+      search_student()
     elif choice == "0":
       print("Goodbye!")
       break
